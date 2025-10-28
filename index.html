@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUXILIO FESKZX</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #000; font-family: Arial, sans-serif; color: #fff; }
+
+    /* LOGIN SCREEN */
+    #login-screen {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at center, #0c1142, #000);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999;
+    }
+    #login-screen h1 { font-size: 28px; color: #00aaff; margin-bottom: 20px; text-shadow: 0 0 10px #00aaff; }
+    #login-screen input {
+      padding: 10px 15px; font-size: 18px; border: 2px solid #00aaff; border-radius: 5px; outline: none;
+      background: #000; color: #fff; text-align: center; width: 180px; letter-spacing: 3px;
+    }
+    #login-screen button {
+      margin-top: 15px; background: #00aaff; color: #000; border: none; border-radius: 5px;
+      padding: 8px 20px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background .2s;
+      box-shadow: 0 0 10px #00aaff;
+    }
+    #login-screen button:hover { background: #0055ff; color: #fff; }
+    #login-error { color: #ff5555; margin-top: 10px; font-weight: bold; text-shadow: 0 0 5px #ff0000; }
+
+    /* Painel */
+    .panel {
+      width: 350px; background-color: #0c1142; border: 2px solid #0099ff; border-radius: 8px;
+      margin: 30px auto; padding: 10px; box-shadow: 0 0 20px #0099ff; position: relative; overflow: visible;
+      display: none;
+    }
+    .header { background-color: #0099ff; text-align: center; padding: 8px; font-weight: bold; color: #fff; border-radius: 6px 6px 0 0; }
+    .tabs { display: flex; justify-content: space-around; margin: 10px 0; }
+    .tab {
+      background-color: #000; border: 1px solid #0099ff; border-radius: 5px; padding: 6px 12px;
+      cursor: pointer; color: #fff; transition: 0.3s; user-select: none;
+    }
+    .tab:hover, .tab.active { background-color: #0099ff; color: #000; }
+    .content { display: none; padding: 10px; }
+    .content.active { display: block; }
+
+    .option-group { margin-bottom: 15px; border-bottom: 1px solid #0099ff; padding-bottom: 10px; }
+    .option { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; }
+    .option label { display: flex; align-items: center; cursor: pointer; }
+    .option input[type="checkbox"] { margin-right: 8px; transform: scale(1.3); accent-color: #0026ff; }
+    .slider-input { width: 100%; }
+    .select-box { width: 100%; padding: 5px; background-color: #000; color: #fff; border: 1px solid #0099ff; border-radius: 4px; }
+    .radio-group { display: flex; justify-content: space-between; margin-top: 8px; }
+    .radio-group input[type="radio"] { margin-right: 6px; accent-color: #0099ff; transform: scale(1.2); }
+
+    .fov-btn, .freefire-btn {
+      border-radius: 4px; padding: 6px 16px; cursor: pointer; font-weight: bold; margin-right: 10px;
+      transition: background .2s, color .2s;
+    }
+    .fov-btn { background: #0099ff; color: #000; box-shadow: 0 0 8px #0099ff80; }
+    .fov-btn:hover { background: #0055ff; color: #fff; }
+    .freefire-btn { background: #ff4500; color: #fff; box-shadow: 0 0 8px #ff450080; }
+    .freefire-btn:hover { background: #ff6600; }
+
+    #fov-circle {
+      display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <h1>AUXILIO FESKZX</h1>
+    <input type="password" id="senha" placeholder="Digite a senha" maxlength="10" />
+    <button id="entrarBtn">Entrar</button>
+    <div id="login-error"></div>
+  </div>
+
+  <!-- PAINEL -->
+  <div class="panel" id="painel">
+    <div class="header">AUXILIO FESKZX</div>
+    <div style="display:flex;justify-content:center;align-items:center;margin:10px 0 0 0;gap:10px;">
+      <button class="fov-btn" id="exibirFovBtn">Exibir FOV</button>
+      <button class="freefire-btn" id="freefireBtn">Abrir FreeFire</button>
+    </div>
+    <svg id="fov-circle"></svg>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="aimbot">Funções</div>
+      <div class="tab" data-tab="esp">Bypass</div>
+      <div class="tab" data-tab="misc">Booster</div>
+      <div class="tab" data-tab="settings">Settings</div>
+    </div>
+
+    <!-- CONTEÚDOS -->
+    <div class="content active" id="aimbot">
+      <div class="option-group">
+        <div class="option"><label><input type="checkbox" /> Aimbot Legit</label></div>
+        <div class="option"><label><input type="checkbox" /> Aimlock</label></div>
+        <div class="option"><label>Regular %FOV:</label><input class="slider-input" type="range" min="0" max="360" value="90" id="fovSlider" /></div>
+        <div class="option"><label>Target:</label>
+          <select class="select-box">
+            <option value="cabeca">Cabeça</option>
+            <option value="peito">Pescoço</option>
+            <option value="pes">Peito</option>
+          </select>
+        </div>
+        <div class="option"><label>Tipo de mira:</label></div>
+        <div class="radio-group">
+          <label><input type="radio" name="tipoAimbot" checked /> Precisa</label>
+          <label><input type="radio" name="tipoAimbot" /> Rápida</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="content" id="esp">
+      <div class="option-group">
+        <div class="option"><label><input type="checkbox" /> Anti ban</label></div>
+        <div class="option"><label><input type="checkbox" /> Anti Blacklist</label></div>
+        <div class="option"><label><input type="checkbox" /> Anti Denuncias</label></div>
+        <div class="option"><label><input type="checkbox" /> Disfarce</label></div>
+      </div>
+    </div>
+
+    <div class="content" id="misc">
+      <div class="option-group">
+        <div class="option"><label><input type="checkbox" /> Booster Fps</label></div>
+        <div class="option"><label><input type="checkbox" /> 120hz Hz</label></div>
+        <div class="option"><label><input type="checkbox" /> Bateria Boost</label></div>
+        <div class="option"><label><input type="checkbox" /> Calibrar Touch</label></div>
+      </div>
+    </div>
+
+    <div class="content" id="settings">
+      <div class="option-group">
+        <div class="option"><label><input type="checkbox" /> Reset All</label></div>
+        <div class="option"><label><input type="checkbox" /> Inject File</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT LOGIN + SISTEMA -->
+  <script>
+    // LOGIN
+    const loginScreen = document.getElementById("login-screen");
+    const painel = document.getElementById("painel");
+    const senhaInput = document.getElementById("senha");
+    const entrarBtn = document.getElementById("entrarBtn");
+    const loginError = document.getElementById("login-error");
+
+    entrarBtn.addEventListener("click", () => {
+      const senha = senhaInput.value.trim();
+      if (senha === "F") {
+        loginScreen.style.display = "none";
+        painel.style.display = "block";
+      } else {
+        loginError.textContent = "Senha incorreta!";
+        senhaInput.value = "";
+      }
+    });
+
+    senhaInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") entrarBtn.click();
+    });
+
+    // TABS
+    const tabs=document.querySelectorAll('.tab'),contents=document.querySelectorAll('.content');
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      contents.forEach(c=>c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    }));
+
+    // Mensagem de sucesso
+    function showSuccessMessage(msg){
+      const div=document.createElement('div');
+      div.textContent=msg;
+      Object.assign(div.style,{
+        position:'absolute',top:'50px',left:'50%',transform:'translateX(-50%)',
+        background:'#1E90FF',color:'#000',padding:'10px 20px',borderRadius:'5px',
+        fontWeight:'bold',zIndex:999,boxShadow:'0 0 10px #00ff99'
+      });
+      document.body.appendChild(div);
+      setTimeout(()=>div.remove(),3000);
+    }
+    document.querySelectorAll('input[type="checkbox"]').forEach(c=>c.addEventListener('change',()=>c.checked&&showSuccessMessage(`${c.parentElement.textContent.trim()} ativado com sucesso 😈!`)));
+
+    // FOV Circle
+    const fovBtn=document.getElementById('exibirFovBtn'),fovCircle=document.getElementById('fov-circle'),fovSlider=document.getElementById('fovSlider');
+    const panel=document.querySelector('.panel');
+    function drawFov(){
+      const w=panel.offsetWidth,h=panel.offsetHeight,v=parseInt(fovSlider.value||90);
+      const s=Math.max(40,Math.round((w*0.6)*(v/360)));
+      fovCircle.innerHTML=`<circle cx="${w/2}" cy="${h/2}" r="${s/2}" fill="none" stroke="#fff" stroke-width="2"/>`;
+      fovCircle.style.display='block';
+    }
+    fovBtn.onclick=()=>fovCircle.style.display==='block'?fovCircle.style.display='none':drawFov();
+    fovSlider.oninput=()=>fovCircle.style.display==='block'&&drawFov();
+
+    // Botão FreeFire seguro
+    document.getElementById('freefireBtn').addEventListener('click',()=>{
+      window.open("https://ff.garena.com/","_blank");
+      showSuccessMessage("Abrindo FreeFire!");
+    });
+  </script>
+</body>
+</html>
